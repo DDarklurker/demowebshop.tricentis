@@ -58,6 +58,10 @@ export default defineConfig({
       fullyParallel: false,
       dependencies: ["setup"],
     },
+    {
+      name: "api",
+      testMatch: "**/tests/api/**/*.spec.ts",
+    },
 
     /* Test against mobile viewports. */
     // {
