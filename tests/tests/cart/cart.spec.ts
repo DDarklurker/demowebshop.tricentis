@@ -32,4 +32,17 @@ test.describe("Cart: @cart", async () => {
     await expect(shoppingCartPage.itemCartName).toHaveText("Computing and Internet");
     await expect(shoppingCartPage.itemQuantityText).toHaveValue("1");
   });
+  test("Test Case 3 @smoke: remove one added product from cart", async ({
+    page,
+    app: { shoppingCartPage },
+    cleanCart,
+  }) => {
+    const response = await page.request.post("/addproducttocart/catalog/13/1/1");
+    await expect(response).toBeOK();
+    await shoppingCartPage.open();
+    await expect(shoppingCartPage.itemCartName).toHaveText("Computing and Internet");
+    await shoppingCartPage.removeCheckbox.check();
+    await shoppingCartPage.updateCartButton.click();
+    await expect(shoppingCartPage.cartItem).toHaveCount(0);
+  });
 });
