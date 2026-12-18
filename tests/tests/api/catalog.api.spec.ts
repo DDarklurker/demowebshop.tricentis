@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test";
 import { test } from "../../../src/fixture/fixturePage";
 import { getPrices, getProductTitles } from "../../../src/helpers/parseHtml";
+import { parentCategories, productCategories } from "../../../src/utils/categories";
 
 test("Api test sort books by price: low to high", async ({ request }) => {
   const response = await request.get("/books", { params: { orderby: 10, pagesize: 12 } });
@@ -80,3 +81,46 @@ test("Api test autocomplete without matches", async ({ request }) => {
   await expect(response).toBeOK();
   expect(await response.json()).toEqual([]);
 });
+
+for (const { name, url } of productCategories) {
+  test(`Api test category ${name} has products`, async ({ request }) => {
+    const response = await request.get(url);
+    await expect(response).toBeOK();
+    const html = await response.text();
+    expect(html).toContain(`<h1>${name.replace("&", "&amp;")}</h1>`);
+    expect(getProductTitles(html).length).toBeGreaterThan(0);
+  });
+  test(`Api test category ${name} page out of range is empty`, async ({ request }) => {
+    const response = await request.get(url, { params: { pagenumber: 99 } });
+    await expect(response).toBeOK();
+    expect(getProductTitles(await response.text())).toHaveLength(0);
+  });
+}
+for (const { name, url, subCategories } of parentCategories) {
+  test(`Api test category ${name} has only subcategories`, async ({ request }) => {
+    const response = await request.get(url);
+    await expect(response).toBeOK();
+    const html = await response.text();
+    for (const subCategory of subCategories) {
+      expect(html).toContain(`title="Show products in category ${subCategory}"`);
+    }
+    expect(getProductTitles(html)).toHaveLength(0);
+  });
+}
+for (const pagenumber of ["0", "-1", "abc"]) {
+  test(`Api test invalid page number ${pagenumber} opens first page`, async ({ request }) => {
+    const firstPage = await request.get("/apparel-shoes");
+    const response = await request.get("/apparel-shoes", { params: { pagenumber } });
+    await expect(response).toBeOK();
+    const titles = getProductTitles(await response.text());
+    expect(titles.length).toBeGreaterThan(0);
+    expect(titles).toEqual(getProductTitles(await firstPage.text()));
+  });
+}
+for (const pagesize of ["0", "-4", "5", "100"]) {
+  test(`Api test not allowed page size ${pagesize} uses default size`, async ({ request }) => {
+    const response = await request.get("/apparel-shoes", { params: { pagesize } });
+    await expect(response).toBeOK();
+    expect(getProductTitles(await response.text())).toHaveLength(8);
+  });
+}

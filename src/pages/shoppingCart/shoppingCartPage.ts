@@ -28,6 +28,9 @@ export class ShoppingCartPage extends AbstractPage {
   readonly termsOfServiceWarning = this.page.locator("#terms-of-service-warning-box");
   readonly shippingCountry = this.page.locator("#CountryId");
   readonly shippingState = this.page.locator("#StateProvinceId");
+  readonly shippingZip = this.page.locator("#ZipPostalCode");
+  readonly estimateShippingButton = this.page.locator("input[name=estimateshipping]");
+  readonly shippingResults = this.page.locator(".shipping-results li");
 
   itemByName(name: string) {
     return this.cartItem.filter({ hasText: name });

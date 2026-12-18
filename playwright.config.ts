@@ -48,12 +48,20 @@ export default defineConfig({
     },
     {
       name: "guest",
-      testMatch: ["**/tests/product/**/*.spec.ts", "**/tests/cart/**/*.spec.ts"],
+      testMatch: [
+        "**/tests/product/**/*.spec.ts",
+        "**/tests/cart/**/*.spec.ts",
+        "**/tests/{catalog,home,search,productDetail,wishlist,compare,checkout}/**/*.spec.ts",
+      ],
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "logged-in",
-      testMatch: ["**/tests/product/**/*.spec.ts", "**/tests/cart/**/*.spec.ts"],
+      testMatch: [
+        "**/tests/product/**/*.spec.ts",
+        "**/tests/cart/**/*.spec.ts",
+        "**/tests/account/**/*.spec.ts",
+      ],
       use: { ...devices["Desktop Chrome"], storageState: "storage/state.json" },
       fullyParallel: false,
       dependencies: ["setup"],

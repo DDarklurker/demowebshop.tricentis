@@ -156,7 +156,7 @@
    Result: Confirmation is shown; invalid email triggers validation.
 
 **Test Case 24 @accessibility: Image ALT and semantic roles**
-<br> Automated: No.
+<br> Automated: Yes.
 
 1. Verify `alt` attributes on main product images.
 2. Ensure buttons/links have proper roles and accessible names.
@@ -188,7 +188,7 @@
    Result: No data leakage.
 
 **Test Case 29 @boundary: Message field max length (Gift Card)**
-<br> Automated: Yes.
+<br> Automated: No.
 
 1. On `$25 Virtual Gift Card` enter a `Message` beyond max allowed length.
    Result: Input limited/validation shown; no improper truncation.
@@ -218,7 +218,7 @@
    Result: List updates; only selected items remain.
 
 **Test Case 34 @error-handling: Network failure on Add to cart**
-<br> Automated: No.
+<br> Automated: Yes.
 
 1. Mock 500/timeout on `Add to cart`.
    Result: Clear error message; no duplicate submissions.
@@ -236,7 +236,7 @@
    Result: Returns to previous list position and preserves sort/filter/pagination.
 
 **Test Case 37 @ui: Long names and descriptions layout**
-<br> Automated: Yes.
+<br> Automated: No.
 
 1. Check layout with long names/descriptions (no overlaps/breaks).
    Result: Text wraps properly; page remains intact.
@@ -258,3 +258,9 @@
 
 1. On Home click a popular tag (e.g., `apparel`).
    Result: Tag page opens with correct product list elements.
+
+**Test Case 41 @functional: Recently viewed products**
+<br> Automated: Yes.
+
+1. Open two products, then open `Recently viewed products`.
+   Result: Both products are shown, the last opened one is first.
