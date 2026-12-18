@@ -10,6 +10,10 @@ export class ShoppingCartPage extends AbstractPage {
   readonly itemCartName = this.cartItem.locator(".product-name");
   readonly removeCheckbox = this.cartItem.locator('[type="checkbox"]');
   readonly itemQuantityText = this.cartItem.locator(' [name*="itemquantity"]');
+  readonly itemUnitPrice = this.cartItem.locator(".product-unit-price");
+  readonly itemSubtotal = this.cartItem.locator(".product-subtotal");
+  readonly cartSubTotal = this.page.locator(".cart-total .product-price").first();
+  readonly emptyCartMessage = this.page.locator(".order-summary-content");
   readonly checkoutButton = this.page.locator("#checkout");
   readonly continueShopButton = this.page.locator('input[name="continueshopping"]');
   readonly updateCartButton = this.page.locator("input[name='updatecart']");
@@ -18,9 +22,16 @@ export class ShoppingCartPage extends AbstractPage {
   readonly discountCodePlaceholder = this.page.locator("input[name=discountcouponcode]");
   readonly discountApplyButton = this.page.locator("input[name=applydiscountcouponcode]");
   readonly giftCardPlaceholder = this.page.locator("input[name=giftcardcouponcode]");
-  readonly giftApplyButton = this.page.locator("input[name=applygiftcouponcode]");
+  readonly giftApplyButton = this.page.locator("input[name=applygiftcardcouponcode]");
+  readonly discountMessage = this.page.locator(".coupon-box .message");
+  readonly giftCardMessage = this.page.locator(".giftcard-box .message");
+  readonly termsOfServiceWarning = this.page.locator("#terms-of-service-warning-box");
   readonly shippingCountry = this.page.locator("#CountryId");
   readonly shippingState = this.page.locator("#StateProvinceId");
+
+  itemByName(name: string) {
+    return this.cartItem.filter({ hasText: name });
+  }
 
   async clickOnAllRemoveCheckbox() {
     for (const checkbox of await this.removeCheckbox.all()) {
