@@ -37,4 +37,9 @@ test.describe("Recover Tests: @authorization", async () => {
     await expect(recoverPage.emailPlaceholder).toBeVisible();
     await expect(recoverPage.recoverButton).toBeVisible();
   });
+  test("Test Case 6: verify UI elements on page", async ({ app: { recoverPage } }) => {
+    await expect(recoverPage.emailPlaceholder).toBeVisible();
+    await expect(recoverPage.recoverButton).toBeVisible();
+  });
 });
+
