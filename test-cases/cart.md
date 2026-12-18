@@ -33,6 +33,34 @@
 
 ---
 
+**Test Case 3 @smoke: remove one added product from cart**
+<br> Automated: Yes.
+
+1. From the home page, open a category Book.
+2. Click on add to cart, name product "Computing and Internet".
+   Result: Visible "The product has been added to your shopping cart" in header.
+   Header shows "Shopping cart (1)".
+3. Click "Shopping cart".
+4. Click on Remove Checkbox.
+5. Click on Update cart 
+   Result:  product "Computing and Internet" doesn`t visible in cart.
+
+---
+
+**Test Case 4 @smoke: update quantity of one product in cart**
+<br> Automated: Yes.
+
+1. From the home page, open a category Book.
+2. Click "Add to cart" on product "Computing and Internet".
+   Result: Visible "The product has been added to your shopping cart" in header.
+   Header shows "Shopping cart (1)".
+3. Click "Shopping cart".
+4. Change quantity to 3.
+5. Click "Update cart".
+   Result: The cart contains "Computing and Internet" with quantity 3.
+
+---
+
 **Test Case 5 @functional: item total and sub-total are updated after changing quantity**
 <br> Automated: Yes.
 
