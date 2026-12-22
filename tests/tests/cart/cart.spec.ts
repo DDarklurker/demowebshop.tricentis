@@ -61,4 +61,20 @@ test.describe("Cart: @cart", async () => {
     await expect(shoppingCartPage.itemQuantityText).toHaveValue("3");
     await expect(shoppingCartPage.cartItem).toHaveCount(1);
   });
+  test("Test Case 5 @mock: add product to cart with error 500", async ({ app: {  productDetailPage, homePage }, page }) => {
+    await page.goto("/health");
+    await page.route("**/addproducttocart/details/22/1", async (route) => {
+      await route.fulfill({
+        status: 500,
+        contentType: "text/html",
+        body: `ERROR`,
+      });
+    });
+    const dialogPromise = page.waitForEvent("dialog");
+    await productDetailPage.addToCartButton.click();
+    const dialog = await dialogPromise;
+    expect(dialog.message()).toContain("Failed to add the product to the cart");
+    await dialog.accept();
+    await expect(homePage.headerComponent.shoppingCartTabCounter).toHaveText("(0)");
+  });
 });
