@@ -37,3 +37,8 @@
 
 1. Click on 'Recover' button.
 2. Verify that 'Enter your email' is visible.
+
+**Test Case 5: Verify UI elements on page**
+<br> Automated: Yes.✅
+
+1. Verify that Email field and 'Recover' button are visible.

@@ -42,3 +42,21 @@
 4. Click on Remove Checkbox.
 5. Click on Update cart 
    Result:  product "Computing and Internet" doesn`t visible in cart.
+
+**Test Case 4 @smoke: change product quantity in cart**
+<br> Automated: Yes.
+
+1. Add product "Computing and Internet" to cart.
+2. Click "Shopping cart".
+3. Change quantity to 3.
+4. Click "Update shopping cart".
+   Result: Quantity is 3, the cart contains 1 item row.
+
+**Test Case 5 @mock: add product to cart with server error 500**
+<br> Automated: Yes.
+
+1. Open product detail page "Health Book".
+2. Mock the add to cart request to return 500 error.
+3. Click "Add to cart".
+   Result: Alert "Failed to add the product to the cart. Please refresh the page and try one more time." is shown.
+   Header shows "Shopping cart (0)".

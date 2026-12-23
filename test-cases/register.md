@@ -11,7 +11,7 @@
 ---
 
 **Test Case 1 @smoke: Successfully registration (male/female, parameterized)**
-<br> Automated: Yes.
+<br> Automated: No.
 
 1. Fill all fields, necessary fields valid data.
 2. Click 'Register' button.
@@ -33,12 +33,13 @@
    - "test @example.com" (with spaces)
 3. Click register button for each invalid email
    Result: Error message "Wrong email" appears near email field for each invalid format
-   **Test Case 4 @validation: Password ≠ Confirm password**
-   <br> Automated: Yes.
 
-4. Fill all fields with valid data
-5. Enter different password in 'Confirm password' field
-6. Click 'Register' button
+**Test Case 4 @validation: Password ≠ Confirm password**
+<br> Automated: Yes.
+
+1. Fill all fields with valid data
+2. Enter different password in 'Confirm password' field
+3. Click 'Register' button
    Result: Error message "The password and confirmation password do not match." appears
 
 **Test Case 5 @regression: Email already exists**
@@ -58,7 +59,7 @@
 4. Verify that 'Male' radio button is not selected
 
 **Test Case 7 @functional: Newsletter checkbox state**
-<br> Automated: Yes.
+<br> Automated: No.
 
 1. Check 'Newsletter' checkbox
 2. Click 'Register' button
@@ -67,7 +68,7 @@
    Result: Registration successful without newsletter subscription
 
 **Test Case 8 @functional: Field trimming (leading/trailing spaces)**
-<br> Automated: Yes.
+<br> Automated: No.
 
 1. Fill First name, Last name, Email fields with leading and trailing spaces
 2. Fill remaining fields with valid data
@@ -75,7 +76,7 @@
    Result: Spaces are ignored, registration is successful
 
 **Test Case 9 @functional: Email case-insensitive**
-<br> Automated: Yes.
+<br> Automated: No.
 
 1. Register with email 'QA@EXAMPLE.COM'
    Result: Registration successful
@@ -83,9 +84,9 @@
    Result: Error message "The specified email already exists" appears
 
 **Test Case 10 @functional: International characters in names**
-<br> Automated: Yes.
+<br> Automated: No.
 
-1. Fill First name with international characters (e.g., 'Олег', 'İrem', 'José')
+1. Fill First name with international characters (e.g., 'Олег', 'Василь', 'Евген')
 2. Fill Last name with international characters
 3. Fill remaining fields with valid data
 4. Click 'Register' button
@@ -116,14 +117,14 @@
    Result: Button becomes disabled, no duplicate submissions occur
 
 **Test Case 14 @functional: Form data persistence after validation error**
-<br> Automated: Yes.
+<br> Automated: No.
 
 1. Fill all fields with valid data except 'Confirm password'
 2. Click 'Register' button
    Result: All fields except password fields retain their values after error
 
 **Test Case 15 @navigation: Continue button redirects to home page**
-<br> Automated: Yes.
+<br> Automated: No.
 
 1. Complete successful registration
 2. Click 'Continue' button
@@ -166,7 +167,7 @@
    Result: Password strength validation message appears or registration fails with appropriate error
 
 **Test Case 21 @boundary: Maximum field length limits**
-<br> Automated: Yes.
+<br> Automated: No.
 
 1. Fill fields with maximum allowed character lengths
 2. Attempt to exceed character limits
@@ -178,3 +179,12 @@
 1. Register with email from different providers (Gmail, Yahoo, Outlook)
 2. Verify email confirmation process works
    Result: Registration works consistently across different email providers
+
+**Test Case 23 @mock: Successful registration**
+<br> Automated: Yes.
+
+1.  Fill all fields for registration with valid data
+2.  Mock Post  /register endpoint to return 200.
+3.  Click 'Register' button
+   Result: "DONE" visible for registration.
+

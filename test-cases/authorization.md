@@ -40,3 +40,14 @@
 
 1. Enter invalid email.
 2. Verify that 'Please enter a valid email address.' is visible.
+
+**Test Case 5: Click the 'Log in' button with no input**
+<br> Automated: Yes.
+
+1. Click 'Log in' button without entering email and password.
+2. Verify that 'No customer account found' is visible.
+
+**Test Case 6: Verify UI elements on page**
+<br> Automated: Yes.
+
+1. Verify that Email, Password fields, 'Remember me' checkbox, 'Forgot password?' link, 'Log in' and 'Register' buttons are visible.
