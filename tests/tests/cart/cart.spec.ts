@@ -46,7 +46,7 @@ test.describe("Cart: @cart", async () => {
     await shoppingCartPage.updateCartButton.click();
     await expect(shoppingCartPage.cartItem).toHaveCount(0);
   });
-  test("Test Case 4 @smoke: add product to cart from detail product(Book - Computing and Internet)", async ({
+  test("Test Case 4 @smoke: change product quantity in cart", async ({
     page,
     app: { shoppingCartPage },
     cleanCart,
