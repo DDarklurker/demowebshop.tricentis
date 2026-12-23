@@ -10,11 +10,58 @@ test.describe("Register", () => {
     await homePage.open();
     await homePage.headerComponent.clickRegisterTab();
   });
-  test("Verify UI elements on page", async ({ app: { registerPage } }) => {
-    await registerPage.verifyElements();
+
+  for (const {
+    id,
+    gender,
+    firstname,
+    lastname,
+    email,
+    password,
+    confirmpassword,
+  } of users) {
+    test(`Test Case 1: @smoke: Successfully registration (parameterized) - ${id}`, async ({
+      app: { registerPage },
+    }) => {
+      await registerPage.registerUser(
+        gender as genderType,
+        firstname,
+        lastname,
+        email,
+        password,
+        confirmpassword,
+      );
+    });
+  }
+
+  test("Test Case 2: @validation: Empty fields -> required errors", async ({
+    app: { registerPage },
+    page,
+  }) => {
+    await registerPage.clickRegisterButton();
+    await expect(page).toHaveURL(pagesUrl.register);
+    await registerPage.verifyWithEmptyFields();
   });
 
-  test("@validation: Password ≠ Confirm password", async ({ app: { registerPage } }) => {
+  const invalidEmails = [
+    { email: "invalidemail", description: "without @ symbol" },
+    { email: "test@", description: "without domain" },
+    { email: "test @example.com", description: "with spaces" },
+  ];
+
+  for (const { email, description } of invalidEmails) {
+    test(`Test Case 3: @validation: Invalid email formats - ${description}`, async ({
+      app: { registerPage },
+    }) => {
+      await registerPage.enterEmail(email);
+      await registerPage.clickRegisterButton();
+      await expect(registerPage.emailErrorMessage).toContainText("Wrong email");
+    });
+  }
+
+  test("Test Case 4: @validation: Password ≠ Confirm password", async ({
+    app: { registerPage },
+  }) => {
     await registerPage.registerUser(
       data.gender as genderType,
       data.firstname,
@@ -28,7 +75,10 @@ test.describe("Register", () => {
       "The password and confirmation password do not match.",
     );
   });
-  test("@regression: Email already exists", async ({ app: { registerPage } }) => {
+
+  test("Test Case 5: @regression: Email already exists", async ({
+    app: { registerPage },
+  }) => {
     await registerPage.registerUser(
       data.gender as genderType,
       data.firstname,
@@ -43,61 +93,34 @@ test.describe("Register", () => {
     );
   });
 
-  test("@validation: Empty fields -> required errors", async ({ app: { registerPage }, page }) => {
-    await registerPage.clickRegisterButton();
-    await expect(page).toHaveURL(pagesUrl.register);
-    await registerPage.verifyWithEmptyFields();
-  });
-
-  const invalidEmails = [
-    { email: "invalidemail", description: "without @ symbol" },
-    { email: "test@", description: "without domain" },
-    { email: "test @example.com", description: "with spaces" },
-  ];
-
-  for (const { email, description } of invalidEmails) {
-    test(`@validation: Invalid email formats - ${description}`, async ({
-      app: { registerPage },
-    }) => {
-      await registerPage.enterEmail(email);
-      await registerPage.clickRegisterButton();
-      await expect(registerPage.emailErrorMessage).toContainText("Wrong email");
-    });
-  }
-
-  for (const { id, gender, firstname, lastname, email, password, confirmpassword } of users) {
-    test(`@smoke: Successfully registration (parameterized) - ${id}`, async ({
-      app: { registerPage },
-    }) => {
-      await registerPage.registerUser(
-        gender as genderType,
-        firstname,
-        lastname,
-        email,
-        password,
-        confirmpassword,
-      );
-    });
-  }
-  test("@functional: Gender radio buttons mutual exclusivity - Male selected", async ({
+  test("Test Case 6: @functional: Gender radio buttons mutual exclusivity - Male selected", async ({
     app: { registerPage },
   }) => {
     await registerPage.genderManePoint.click();
     await expect(registerPage.genderManePoint).toBeChecked();
     await expect(registerPage.genderFemalePoint).not.toBeChecked();
   });
-  test("@functional: Gender radio buttons mutual exclusivity - Female selected", async ({
+  test("Test Case 6: @functional: Gender radio buttons mutual exclusivity - Female selected", async ({
     app: { registerPage },
   }) => {
     await registerPage.genderFemalePoint.click();
     await expect(registerPage.genderFemalePoint).toBeChecked();
     await expect(registerPage.genderManePoint).not.toBeChecked();
   });
-  test("@functional: Password field is hidden", async ({ app: { registerPage } }) => {
+
+  test("Test Case 11: @functional: Password field is hidden", async ({
+    app: { registerPage },
+  }) => {
     await registerPage.passwordPlaceholder.fill(data.password);
-    await expect(registerPage.passwordPlaceholder).toHaveAttribute("type", "password");
+    await expect(registerPage.passwordPlaceholder).toHaveAttribute(
+      "type",
+      "password",
+    );
   });
-  test("@security: Password strength validation", async ({ app: { registerPage } }) => {
+
+  test("Test Case 20: @security: Password strength validation", async ({
+    app: { registerPage },
+  }) => {
     await registerPage.registerUser(
       data.gender as genderType,
       data.firstname,
@@ -111,7 +134,11 @@ test.describe("Register", () => {
       "The password should have at least 6 characters.",
     );
   });
-  test("@mock: Successful registration", async ({ app: { registerPage }, page }) => {
+
+  test("Test Case 23: @mock: Successful registration", async ({
+    app: { registerPage },
+    page,
+  }) => {
     await page.route("**/register", async (route) => {
       await route.fulfill({
         status: 200,
