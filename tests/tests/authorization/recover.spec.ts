@@ -20,7 +20,6 @@ test.describe("Recover Tests: @authorization", async () => {
       );
     },
   );
-
   test("Test Case 2: Recovere with incorrect email.", async ({ app: { recoverPage } }) => {
     await recoverPage.recoverLogin(faker.internet.email(), pagesUrl.recover);
     await expect(recoverPage.resultMessage).toContainText("Email not found.");
