@@ -12,6 +12,7 @@ dotenv.config({ path: path.resolve(__dirname, ".env") });
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  grepInvert: process.env.WITH_DATA ? undefined :/@creates-data/,
   testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: true,
