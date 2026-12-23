@@ -20,7 +20,7 @@ test.describe("Register", () => {
     password,
     confirmpassword,
   } of users) {
-    test(`Test Case 1: @smoke: Successfully registration (parameterized) - ${id}`, async ({
+    test(`Test Case 1: @create-data: Successfully registration (parameterized) - ${id}`, async ({
       app: { registerPage },
     }) => {
       await registerPage.registerUser(
